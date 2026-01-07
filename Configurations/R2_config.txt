@@ -1,0 +1,30 @@
+
+hostname R2
+
+
+
+interface FastEthernet0/0
+ ip address 10.0.30.174 255.255.255.240
+ duplex auto
+ speed auto
+ no shutdown
+
+
+interface Serial0/1/0
+ ip address 10.0.30.178 255.255.255.252
+ no shutdown
+
+
+interface Serial0/1/1
+ ip address 10.0.30.185 255.255.255.252
+ clock rate 64000  ! DCE côté
+ no shutdown
+
+
+ip route 0.0.0.0 0.0.0.0 10.0.30.177             
+ip route 10.0.30.128 255.255.255.224 10.0.30.186  
+
+
+
+end
+write memory

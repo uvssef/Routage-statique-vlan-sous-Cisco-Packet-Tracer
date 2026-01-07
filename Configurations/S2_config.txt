@@ -1,0 +1,54 @@
+
+hostname S2
+
+
+
+vlan 10
+ name Utilisateurs1
+vlan 20
+ name Utilisateurs2
+vlan 30
+ name Utilisateurs3
+vlan 50
+ name Natif
+vlan 60
+ name Admin
+
+interface FastEthernet0/0
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+
+interface FastEthernet0/5
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+
+interface FastEthernet0/9
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+
+interface range FastEthernet0/20 - 21
+ switchport mode trunk
+ channel-group 1 mode active
+ no shutdown
+
+
+interface Port-channel1
+ switchport trunk native vlan 50
+ switchport trunk allowed vlan 10,20,30,50,60
+ switchport mode trunk
+ no shutdown
+
+interface Vlan60
+ ip address 172.18.60.2 255.255.255.240
+ no shutdown
+! Configuration Spanning-Tree
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1,10,20,30,50,60 priority 8192
+
+
+
+end
+write memory
